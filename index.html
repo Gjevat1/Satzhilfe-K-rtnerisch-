@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Satzhilfe V021</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <meta name="theme-color" content="#14506b">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <button id="menu" class="icon-btn" aria-label="Menü">☰</button>
+      <div class="brand">
+        <span class="brand-mark">S</span>
+        <div>
+          <strong>Satzhilfe</strong>
+          <small>V021 · Kompakt</small>
+        </div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <select id="modeSelect" aria-label="Modus">
+        <option value="satzhilfe" selected>Satzhilfe</option>
+        <option value="wortpilot">WortPilot</option>
+      </select>
+    </div>
+  </header>
+
+  <nav id="nav" class="drawer" hidden>
+    <div class="card">
+      <b>Einstellungen</b>
+      <label>App-Sprache
+        <select id="ui">
+          <option value="de">Deutsch</option>
+          <option value="hr">Hrvatski</option>
+          <option value="sr">Srpski</option>
+          <option value="bs">Bosanski</option>
+          <option value="sl">Slovenščina</option>
+          <option value="sq">Shqip</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="it">Italiano</option>
+          <option value="tr">Türkçe</option>
+        </select>
+      </label>
+      <label>Schriftgröße
+        <select id="size">
+          <option value="15px">Klein</option>
+          <option value="17px" selected>Normal</option>
+          <option value="20px">Groß</option>
+        </select>
+      </label>
+      <label>Worker-Proxy (optional, wie WortPilot)
+        <input id="workerUrl" type="url" placeholder="https://DEIN-WORKER.workers.dev/api/generate">
+      </label>
+      <div id="keybox" hidden>
+        <label>Gemini-API-Schlüssel<input id="key" type="text" autocomplete="off"></label>
+        <label>KI-Modell<input id="model"></label>
+      </div>
+      <div id="pwbox" hidden>
+        <label>Admin-Passwort<input id="pw" type="password" autocomplete="off"></label>
+        <label id="pw2box">Passwort wiederholen<input id="pw2" type="password" autocomplete="off"></label>
+        <div class="row"><button id="pwok" type="button">OK</button></div>
+      </div>
+      <div class="row"><button id="lock" type="button">Schlüssel ein-/ausblenden 🔑</button></div>
+    </div>
+
+    <div class="card">
+      <label>Meine Kärntner Sätze (einer pro Zeile)
+        <textarea id="ex" rows="5"></textarea>
+      </label>
+    </div>
+
+    <div class="card">
+      <b>Gespeicherte Sätze</b>
+      <div id="saved"></div>
+    </div>
+
+    <div class="card">
+      <b>Verlauf</b>
+      <div id="hist"></div>
+      <button id="clearHist" type="button">Verlauf löschen</button>
+    </div>
+  </nav>
+
+  <main class="app-shell">
+    <div class="row compact-row">
+      <select id="occ" aria-label="Anlass">
+        <option>Arbeit</option>
+        <option>Facebook</option>
+        <option>TikTok</option>
+        <option>Privat</option>
+      </select>
+      <select id="style" aria-label="Stil">
+        <option>freundlich</option>
+        <option>kurz</option>
+        <option>höflich</option>
+        <option>einfach</option>
+        <option selected>professionell</option>
+        <option>präzise</option>
+        <option>ausführlich</option>
+      </select>
+      <select id="num" aria-label="Varianten">
+        <option value="3" selected>3 Varianten</option>
+        <option value="1">1 Variante</option>
+      </select>
+    </div>
+
+    <div class="row compact-row row-2">
+      <select id="adr" aria-label="Anrede">
+        <option value="">Anrede wie im Text</option>
+        <option>du</option>
+        <option>Sie</option>
+      </select>
+      <select id="dia" aria-label="Sprache">
+        <option value="">Hochdeutsch</option>
+        <option value="k1">Kärntnerisch 1 (leicht/Stadt)</option>
+        <option value="k2">Kärntnerisch 2 (mittel)</option>
+        <option value="k3">Kärntnerisch 3 (stark)</option>
+      </select>
+    </div>
+
+    <section class="composer">
+      <textarea id="text" rows="5" maxlength="5000" placeholder="Mein Text"></textarea>
+      <div class="composer-footer">
+        <div class="tools compact-tools">
+          <button id="mic" type="button" title="Sprechen" aria-label="Sprechen">🎤</button>
+          <button id="paste" type="button" title="Einfügen" aria-label="Einfügen">📋</button>
+          <button id="undo" type="button" title="Rückgängig" aria-label="Rückgängig">↩️</button>
+          <button id="del" type="button" title="Löschen" aria-label="Löschen">🗑️</button>
+        </div>
+        <small id="count">0 / 5000 Zeichen</small>
+      </div>
+    </section>
+
+    <details class="slim-details">
+      <summary>Zusatzinfo für die KI (freiwillig)</summary>
+      <textarea id="info" rows="2" placeholder="Worum geht es? Ohne Namen und Gesundheitsdaten."></textarea>
+    </details>
+
+    <div class="action-grid">
+      <button class="big" id="fix" type="button">✏️ Korrigieren</button>
+      <button class="big" id="rew" type="button">✨ Umschreiben</button>
+      <select id="lang" aria-label="Zielsprache">
+        <option>Deutsch</option>
+        <option selected>Englisch</option>
+        <option>Französisch</option>
+        <option>Italienisch</option>
+        <option>Slowenisch</option>
+        <option>Albanisch</option>
+        <option>Kroatisch</option>
+        <option>Bosnisch</option>
+        <option>Serbisch (lateinisch)</option>
+        <option>Türkisch</option>
+      </select>
+      <button class="big" id="trans" type="button">🌐 Übersetzen</button>
+    </div>
+
+    <details class="card slim-card">
+      <summary>💬 Beitrag beantworten</summary>
+      <textarea id="com" rows="3" maxlength="3000" placeholder="Beitrag oder Kommentar hier einfügen"></textarea>
+      <div class="row">
+        <button id="cpaste" type="button">📋 Einfügen</button>
+        <button id="ctrans" type="button">🌐 Kommentar übersetzen</button>
+      </div>
+      <div class="row">
+        <button id="cexp" type="button">💡 Kommentar erklären</button>
+      </div>
+      <textarea id="mine" rows="2" placeholder="Meine Meinung in Stichworten (freiwillig)"></textarea>
+      <div class="row">
+        <select id="kind" aria-label="Art der Antwort">
+          <option>zustimmen</option>
+          <option selected>höflich widersprechen</option>
+          <option>erklären</option>
+          <option>nachfragen</option>
+        </select>
+        <button class="big" id="ans" type="button">💬 Antworten</button>
+      </div>
+    </details>
+
+    <div class="row bottom-actions">
+      <button id="clear" type="button">🧹 Alles leeren</button>
+    </div>
+
+    <p id="msg" role="status"></p>
+    <div id="out"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

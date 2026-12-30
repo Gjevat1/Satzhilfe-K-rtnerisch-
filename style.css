@@ -1,0 +1,143 @@
+:root {
+  --bg: #eef3f7;
+  --surface: #ffffff;
+  --surface-soft: #f5f8fb;
+  --text: #14222b;
+  --muted: #5a6c7c;
+  --accent: #14506b;
+  --accent-2: #1d6f95;
+  --border: #c5d3df;
+  --s: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1b22;
+    --surface: #162630;
+    --surface-soft: #1d313d;
+    --text: #e8f0f3;
+    --muted: #9eb2c0;
+    --accent: #2c7a9c;
+    --accent-2: #3d8fb3;
+    --border: #334d5c;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--s)/1.4 system-ui, -apple-system, sans-serif;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.brand-wrap { display: flex; align-items: center; gap: 8px; }
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 9px;
+  display: grid; place-items: center;
+  background: rgba(255,255,255,.18); font-weight: 800;
+}
+.brand strong { display: block; font-size: 16px; line-height: 1.1; }
+.brand small { display: block; font-size: 11px; opacity: .85; }
+
+.icon-btn {
+  width: 36px; height: 36px; border-radius: 9px;
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.12);
+  color: #fff; font-size: 18px; cursor: pointer;
+}
+
+.header-actions select {
+  width: auto; min-height: 34px; padding: 4px 8px;
+  border-radius: 8px; border: 1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.16); color: #fff; font-size: 13px;
+}
+.header-actions option { color: #14222b; background: #fff; }
+
+.app-shell, .drawer { max-width: 600px; margin: 0 auto; padding: 10px; }
+
+.row { display: flex; gap: 6px; margin: 6px 0; }
+.row > * { flex: 1; min-width: 0; }
+.row-2 { display: grid; grid-template-columns: 128px 1fr; }
+
+button, select, textarea, input {
+  font: inherit; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 7px 9px; min-height: 36px;
+}
+
+textarea, input, select { width: 100%; }
+textarea { resize: vertical; }
+
+.composer {
+  margin: 8px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.composer textarea {
+  border: 0; border-radius: 0; min-height: 126px; padding: 9px 11px;
+}
+.composer-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 4px 8px; background: var(--surface-soft);
+  border-top: 1px solid var(--border);
+}
+.compact-tools { display: flex; gap: 5px; }
+.compact-tools button {
+  width: 34px; height: 32px; min-height: 32px; padding: 0;
+  border-radius: 8px; font-size: 15px; cursor: pointer;
+}
+#count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+.slim-details {
+  margin: 6px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+.slim-details summary { cursor: pointer; font-size: 13px; color: var(--muted); font-weight: 600; }
+.slim-details textarea { margin-top: 6px; min-height: 54px; }
+
+.action-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 8px 0;
+}
+.big {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  color: #fff; border: 0; font-weight: 600; min-height: 40px; cursor: pointer;
+}
+
+.slim-card { padding: 8px 10px; margin: 8px 0; }
+.slim-card summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px; margin: 8px 0;
+}
+.card p { margin: 0 0 6px; white-space: pre-wrap; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.tools button { min-height: 34px; padding: 4px 8px; cursor: pointer; }
+
+label { display: block; margin-top: 8px; font-size: 13px; }
+button:disabled { opacity: .55; }
+#msg { position: sticky; bottom: 8px; text-align: center; font-size: 13px; color: var(--accent); margin: 8px 0; }
+#msg.busy { animation: pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .45; } }
